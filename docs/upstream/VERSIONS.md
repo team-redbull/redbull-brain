@@ -11,7 +11,7 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `baremetal-operator` | metal3-io/baremetal-operator | main | 9034af9e1d | v0.14.3 | 15 | 2026-11-27 |
 | `cluster-api-provider-metal3` | metal3-io/cluster-api-provider-metal3 | main | 903a7c2088 | v1.14.3 | 16 | 2026-11-26 |
 | `dynamo` | ai-dynamo/dynamo | main | af3ed606bf | v1.7.0 | 431 | 2026-11-28 |
-| `envoy` | envoyproxy/envoy | main | 47742b1d76 | v1.40.2 | 520 | 2026-11-28 |
+| `envoy` | envoyproxy/envoy | main | d5904b3aad | v1.40.2 | 520 | 2026-11-29 |
 | `envoy-ai-gateway` | envoyproxy/ai-gateway | main | e9d8099a56 | v1.3.0 | 68 | 2026-11-28 |
 | `envoy-gateway` | envoyproxy/gateway | main | 07766e7f29 | v1.10.0 | 141 | 2026-11-28 |
 | `etcd-docs` | etcd-io/website | main | 0c82d27416 | v3.5.0 | 791 | 2026-10-30 |
@@ -28,8 +28,8 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `kubernetes-mcp-server` | containers/kubernetes-mcp-server | main | 5487d15384 | v0.1.3 | 27 | 2026-11-21 |
 | `kueue` | kubernetes-sigs/kueue | main | dc38cc2427 | v0.20.8 | 299 | 2026-11-28 |
 | `linux-kernel-docs` | torvalds/linux | master | 9437ee8b6c | v7.3 | 118 | 2026-11-27 |
-| `llm-d` | llm-d/llm-d | main | 490eca1567 | v1.0.0 | 196 | 2026-11-27 |
-| `lmcache` | LMCache/LMCache | dev | ffbcce35f2 | v0.5.8 | 333 | 2026-11-28 |
+| `llm-d` | llm-d/llm-d | main | 747748d483 | v1.0.0 | 196 | 2026-11-29 |
+| `lmcache` | LMCache/LMCache | dev | d1823b1e57 | v0.5.8 | 333 | 2026-11-29 |
 | `lws` | kubernetes-sigs/lws | main | 9a854b9705 | v1.0.0 | 81 | 2026-11-28 |
 | `mcp-grafana` | grafana/mcp-grafana | main | 5e4f0c3fb3 | v2.4.0 | 50 | 2026-11-26 |
 | `metal3-docs` | metal3-io/metal3-docs | main | 310a354c11 |  | 147 | 2026-11-26 |
@@ -47,9 +47,9 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `prometheus-operator` | prometheus-operator/prometheus-operator | main | 914f86ee54 | v0.95.2 | 43 | 2026-11-24 |
 | `ray-docs` | ray-project/ray | master | 13b350de87 | 1.13.1 | 96 | 2026-11-22 |
 | `rdma-core` | linux-rdma/rdma-core | master | 4b7b208c6b | v66.0 | 190 | 2026-11-23 |
-| `sglang` | sgl-project/sglang | main | 2800baa297 | v0.5.23 | 397 | 2026-11-28 |
+| `sglang` | sgl-project/sglang | main | b39770b1a5 | v0.5.23 | 399 | 2026-11-29 |
 | `sriov-network-operator` | k8snetworkplumbingwg/sriov-network-operator | master | 9efd0134b2 | v1.7.0 | 31 | 2026-11-27 |
-| `tensorrt-llm` | NVIDIA/TensorRT-LLM | main | 325aed8678 | v1.3.0 | 182 | 2026-11-28 |
+| `tensorrt-llm` | NVIDIA/TensorRT-LLM | main | 1aa0192e62 | v1.3.0 | 183 | 2026-11-29 |
 | `tuned` | redhat-performance/tuned | master | 278644ed96 | v2.28.0 | 31 | 2026-10-03 |
 | `ucx` | openucx/ucx | master | 3609e0f027 | v1.23.2 | 15 | 2026-11-26 |
-| `vllm` | vllm-project/vllm | main | 3a0b7f12c1 | v0.34.0 | 274 | 2026-11-28 |
+| `vllm` | vllm-project/vllm | main | 1687c2e0aa | v0.34.0 | 274 | 2026-11-29 |
