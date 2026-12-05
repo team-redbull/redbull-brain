@@ -60,6 +60,7 @@ model, no database and no `pip install`.
 | `scripts/` | `brain.py` (validate/index/stale), `ci_checks.py` (CI gate) and the doc sync scripts | Humans |
 | `tests/` | `golden-queries.json`: queries that must keep finding specific pages (CI smoke test) | Humans |
 | `.gitlab-ci.yml`, `.github/workflows/` | CI definitions (the GitLab one is the real pipeline) | Humans |
+| `requirements-dev.txt` | vulture and ruff, pinned: CI's dead-code check (nothing at runtime needs them) | Humans |
 | `INDEX.md` | Generated table of contents (never edit by hand) | `scripts/brain.py index` |
 
 Areas used by `knowledge/` and `runbooks/`: `openshift`, `kubernetes`, `hypershift`, `baremetal`, `vsphere`,
@@ -219,7 +220,8 @@ Daily commands:
 python3 scripts/brain.py validate           # frontmatter + secret scan + links
 python3 scripts/brain.py index              # regenerate INDEX.md  (index --check fails if stale)
 python3 scripts/brain.py stale --days 180   # pages whose last_verified is old
-python3 scripts/ci_checks.py                # everything CI runs (add BASE_REF=origin/main for the version-bump check)
+python3 scripts/ci_checks.py                # everything CI runs (add BASE_REF=origin/main for the version-bump check;
+                                            # deadcode runs after `pip install -r requirements-dev.txt`, else it is skipped)
 python3 plugins/team-brain/mcp-servers/team-knowledge/server.py --check   # which sources are reachable
 python3 plugins/team-brain/mcp-servers/team-knowledge/server.py --call search '{"query":"NodePool stuck Updating","version":"4.20"}'
 ```
@@ -240,12 +242,15 @@ and `.github/workflows/ci.yml` (the GitHub mirror). It fails the merge request i
 | `upstream` | each `docs/upstream/<name>` has `.upstream` metadata and documentation files |
 | `version` | on merge requests: skills/hooks/`mcp-servers/`/`.mcp.json` changes must come with a `plugin.json` update (needs `BASE_REF`) |
 | `mcpbin` | every vendored MCP server archive is present and matches the sha256 in `vendor/manifest.json` |
+| `deadcode` | no unused function, class, attribute, import or variable in our own Python (not `docs/upstream/`): vulture and ruff F401/F841, pinned in `requirements-dev.txt`. Delete what it finds; a name only a framework calls (`do_GET`, an MCP tool's `t_<name>`) goes in `DEADCODE_IGNORE` in `scripts/ci_checks.py`. Skipped where the tools are not installed; GitHub CI installs them and sets `BRAIN_REQUIRE_DEADCODE=1` |
 | `smoke` | the real team-knowledge server answers `tests/golden-queries.json` with the expected page in the top 3 |
 
 Setup in the internal GitLab: set `CI_IMAGE` to a runner image with python3 ≥ 3.9, git and bash from your internal
 registry; add a CI/CD variable **`BRAIN_DENYLIST_FILE`** (type *File*, masked/protected) holding one regex per line
 with the real region/site/MCE/cluster names — it never enters git, and matches are logged by line and entry number
-only. A weekly pipeline schedule runs `brain.py stale` as an informational report.
+only. A weekly pipeline schedule runs `brain.py stale` as an informational report. The `deadcode` check is skipped
+there until vulture and ruff are in your PyPI mirror; then add `python3 -m pip install -r requirements-dev.txt` and
+`BRAIN_REQUIRE_DEADCODE: "1"` to the `brain-checks` job (`.gitlab-ci.yml` says where).
 
 ### Automatic doc refresh
 

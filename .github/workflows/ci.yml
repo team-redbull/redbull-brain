@@ -1,6 +1,7 @@
 # GitHub copy of the team-brain CI (the real pipeline is .gitlab-ci.yml in the air-gapped GitLab).
 # Both run scripts/ci_checks.py. The BRAIN_DENYLIST_FILE check (real site/cluster names) only exists in the
-# internal GitLab — real names must never be given to GitHub.
+# internal GitLab — real names must never be given to GitHub. The deadcode check (vulture, ruff) is the other way
+# round: only GitHub installs its tools for now; GitLab skips it until they are in its package mirror.
 name: ci
 on:
   pull_request:
@@ -16,7 +17,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Pinned exactly in requirements-dev.txt: a new vulture or ruff can move the findings.
+      - name: Dead-code tools
+        run: python3 -m pip install --disable-pip-version-check -r requirements-dev.txt
       - name: Checks
         env:
           BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+          BRAIN_REQUIRE_DEADCODE: "1"
         run: python3 scripts/ci_checks.py

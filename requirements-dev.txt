@@ -1,0 +1,5 @@
+# CI-only tools for the `deadcode` check in scripts/ci_checks.py (unused Python). Nothing at runtime needs them:
+# the scripts and the MCP server stay stdlib-only. Pinned exactly: a new release can move the findings.
+#   python3 -m pip install -r requirements-dev.txt && python3 scripts/ci_checks.py --only deadcode
+vulture==2.16
+ruff==0.17.6
