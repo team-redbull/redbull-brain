@@ -20,14 +20,11 @@ BLOCK = {"p", "div", "section", "article", "li", "tr", "table", "ul", "ol", "pre
 class Extract(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.out, self.skip, self.in_main, self.pre = [], 0, False, False
-        self.has_main = False
+        self.out, self.skip, self.pre = [], 0, False
         self.title = ""
         self._in_title = False
 
-    def handle_starttag(self, tag, attrs):
-        if tag == "main" or (tag == "article" and not self.has_main):
-            self.in_main = self.has_main = True
+    def handle_starttag(self, tag, _attrs):
         if tag == "title":
             self._in_title = True
         if tag in SKIP:

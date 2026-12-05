@@ -110,7 +110,9 @@ Incidents use `incident(<area>): …`.
   yourself before submitting: validate (warnings are errors), `index --check`, JSON, source config + parity between
   `mcp/sources.json` and `deploy/openshift/shared-sources.json`, frontmatter tokens, leak scan (private IPs,
   non-placeholder `.internal` hosts, real-looking `ocp4-<env>-<name>` names, optional internal denylist), snapshot
-  metadata, vendored MCP archives vs `vendor/manifest.json`, script syntax, plugin version bump, and golden-query search smoke tests (`tests/golden-queries.json` —
+  metadata, vendored MCP archives vs `vendor/manifest.json`, script syntax, unused Python (`deadcode`: vulture + ruff
+  F401/F841 after `pip install -r requirements-dev.txt`, skipped without them, required on GitHub; delete what it finds,
+  a name only a framework calls goes in `DEADCODE_IGNORE`), plugin version bump, and golden-query search smoke tests (`tests/golden-queries.json` —
   add a query when a page must stay findable). Placeholder hosts are allowlisted in `HOST_ALLOW` in that script;
   `# ci:allow-leak` on a line suppresses one hit. No unit-test suite beyond this.
 - `validate` skips `docs/upstream`, `README.md` files and `_template*`; broken links and template placeholders

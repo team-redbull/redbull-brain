@@ -5,14 +5,17 @@
     python3 scripts/ci_checks.py --skip smoke    # skip a check (names are printed below)
     BASE_REF=origin/main python3 scripts/ci_checks.py     # also enforce the plugin version bump
     BRAIN_DENYLIST_FILE=/path/denylist.txt python3 ...    # real site/region/cluster names (never committed)
+    pip install -r requirements-dev.txt                   # vulture + ruff: deadcode runs only where they are installed
+    BRAIN_REQUIRE_DEADCODE=1 python3 ...                  # fail, not skip, when they are missing (GitHub CI)
 
-Checks: validate, index, json, sources, parity, frontmatter, leaks, upstream, mcpbin, syntax, version, smoke.
+Checks: validate, index, json, sources, parity, frontmatter, leaks, upstream, mcpbin, syntax, deadcode, version, smoke.
 Exit code 1 if any check fails.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import importlib.util
 import json
 import os
 import re
@@ -35,6 +38,16 @@ INTERNAL_HOST = re.compile(r"\b[a-z0-9][a-z0-9.-]*\.internal\b")
 REAL_CLUSTER = re.compile(r"\bocp4-(?:prod|prep|test)-(?!<)[a-z0-9][a-z0-9-]*")
 APPLIES_OK = re.compile(r"^(?:ocp-4\.\d+|k8s-1\.\d+|mce-2\.\d+|acm-2\.\d+|vsphere-\d+|sno|hosted-cp|upi|standalone|[a-z][a-z0-9.-]*)$")
 ALLOW_LEAK = "ci:allow-leak"
+
+# names vulture cannot see being used (deadcode check); a name listed here is never reported, in any file
+DEADCODE_IGNORE = [
+    # http.server calls these on the request handler by name (server.py --http)
+    "protocol_version", "log_message", "do_GET", "do_POST", "do_DELETE",
+    # html.parser.HTMLParser calls these by name (sync-portworx-docs.py)
+    "handle_starttag", "handle_endtag", "handle_data",
+    # MCP tools: Toolbox.call answers tools/call with getattr(self, f"t_{name}") (tk/tools.py)
+    "t_*",
+]
 
 results: list[tuple[str, bool, str]] = []
 
@@ -265,6 +278,33 @@ def check_syntax():
     record("syntax", errs, f"{n} scripts")
 
 
+def check_deadcode():
+    """Unused Python outside docs/upstream: vulture (functions, classes, attributes, variables) and ruff F401/F841
+    (imports, locals). The tools are not stdlib (requirements-dev.txt), so a runner without them skips the check
+    unless BRAIN_REQUIRE_DEADCODE is set."""
+    missing = [m for m in ("vulture", "ruff") if importlib.util.find_spec(m) is None]
+    if missing:
+        hint = "pip install -r requirements-dev.txt"
+        if os.environ.get("BRAIN_REQUIRE_DEADCODE"):
+            record("deadcode", [f"{' and '.join(missing)} not installed: {hint}"])
+        else:
+            record("deadcode", [], f"skipped ({hint} to run it)")
+        return
+    py = [str(f.relative_to(ROOT)) for f in tracked_files()
+          if f.suffix == ".py" and not str(f.relative_to(ROOT)).startswith(UPSTREAM)]
+    errs = []
+    for cmd in (["vulture", *py, "--ignore-names", ",".join(DEADCODE_IGNORE)],
+                ["ruff", "check", "--isolated", "--no-cache", "--quiet", "--output-format", "concise",
+                 "--select", "F401,F841", *py]):
+        p = run([sys.executable, "-m", *cmd])
+        if p.returncode:
+            errs += (p.stdout + p.stderr).strip().splitlines() or [f"{cmd[0]} exited {p.returncode}"]
+    note = f"{len(py)} Python files, vulture + ruff F401/F841"
+    if errs:
+        note += ": delete what is unused; a name only a framework calls goes in DEADCODE_IGNORE"
+    record("deadcode", errs, note)
+
+
 def check_version():
     base = os.environ.get("BASE_REF")
     if not base:
@@ -306,7 +346,8 @@ def check_smoke():
 
 CHECKS = {"validate": check_validate, "index": check_index, "json": check_json, "sources": check_sources,
           "parity": check_parity, "frontmatter": check_frontmatter, "leaks": check_leaks,
-          "upstream": check_upstream, "mcpbin": check_mcpbin, "syntax": check_syntax, "version": check_version, "smoke": check_smoke}
+          "upstream": check_upstream, "mcpbin": check_mcpbin, "syntax": check_syntax, "deadcode": check_deadcode,
+          "version": check_version, "smoke": check_smoke}
 
 
 def main() -> int:

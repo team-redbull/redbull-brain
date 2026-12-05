@@ -7,6 +7,10 @@
 # Optional CI/CD variable (type: File, masked/protected): BRAIN_DENYLIST_FILE — one regex per line with the
 # REAL region/site/MCE/cluster names and anything else that must never be committed. It lives only in the
 # internal GitLab; matches are reported by line number and entry number, never echoed.
+#
+# The deadcode check (unused Python) needs vulture and ruff, pinned in requirements-dev.txt; without them it
+# reports "skipped" here, and GitHub CI runs it. To run it here too, once both are in your PyPI mirror: add
+# `python3 -m pip install -r requirements-dev.txt` before the checks and BRAIN_REQUIRE_DEADCODE: "1" to brain-checks.
 
 variables:
   CI_IMAGE: "python:3.12"
