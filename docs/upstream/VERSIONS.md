@@ -47,9 +47,9 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `prometheus-operator` | prometheus-operator/prometheus-operator | main | 905940b544 | v0.95.2 | 43 | 2026-12-05 |
 | `ray-docs` | ray-project/ray | master | 13b350de87 | 1.13.1 | 96 | 2026-11-22 |
 | `rdma-core` | linux-rdma/rdma-core | master | 4b7b208c6b | v66.0 | 190 | 2026-11-23 |
-| `sglang` | sgl-project/sglang | main | 3571abd8b2 | v1.0.0 | 413 | 2026-12-05 |
+| `sglang` | sgl-project/sglang | main | 2b71d22d6a | v1.0.0 | 413 | 2026-12-05 |
 | `sriov-network-operator` | k8snetworkplumbingwg/sriov-network-operator | master | 9efd0134b2 | v1.7.0 | 31 | 2026-11-27 |
 | `tensorrt-llm` | NVIDIA/TensorRT-LLM | main | 2846327dc0 | v1.3.0 | 190 | 2026-12-05 |
 | `tuned` | redhat-performance/tuned | master | 278644ed96 | v2.28.0 | 31 | 2026-10-03 |
 | `ucx` | openucx/ucx | master | 3609e0f027 | v1.23.2 | 15 | 2026-11-26 |
-| `vllm` | vllm-project/vllm | main | c5228f79c1 | v0.34.0 | 277 | 2026-12-05 |
+| `vllm` | vllm-project/vllm | main | d02d1cd785 | v0.34.0 | 277 | 2026-12-05 |
