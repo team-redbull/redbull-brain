@@ -1,7 +1,7 @@
 repo: ai-dynamo/dynamo
 ref: main
-commit: 0deddf85ff337d3d62a54a90ef8b75de3fd2ae34
+commit: 60782c711dfe95c6dbe0324e3aa4cc38e7c32d0a
 latest_tag: v1.7.1
 paths: docs
-files: 432
-synced: 2026-12-06T11:49:50Z
+files: 437
+synced: 2026-12-08T14:19:33Z

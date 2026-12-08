@@ -1,7 +1,7 @@
 repo: kserve/kserve
 ref: master
-commit: c22e44b901934adab332ebeb52f332922ba7a74c
+commit: 011612a9f73001ecbcbbbce4ce08a66373ab7bc7
 latest_tag: v0.21.0
 paths: docs, README.md, charts, kernelcache/mcv/docs, ROADMAP.md, config/runtimes, config/configmap, config/llmisvc, config/storagecontainers
-files: 523
-synced: 2026-12-07T13:14:03Z
+files: 525
+synced: 2026-12-08T14:18:58Z
