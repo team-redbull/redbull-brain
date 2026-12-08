@@ -1,7 +1,7 @@
 repo: Mellanox/network-operator-docs
 ref: main
-commit: 0b8ec96294b71e036bec5c826bcfe7c4f5f48406
+commit: 9355748a9fc86779258a2cb57b072860ac4dfb4e
 latest_tag: v26.10.0
 paths: docs
 files: 73
-synced: 2026-12-08T14:19:37Z
+synced: 2026-12-08T16:08:23Z

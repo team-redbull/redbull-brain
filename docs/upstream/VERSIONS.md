@@ -21,12 +21,12 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `grafana-docs` | grafana/grafana | main | 066542848c | v13.3.2 | 795 | 2026-12-08 |
 | `ip-address-manager` | metal3-io/ip-address-manager | main | 2fd918d300 | v1.14.3 | 6 | 2026-11-30 |
 | `ironic-image` | metal3-io/ironic-image | main | a3646da530 | v39.0.0 | 3 | 2026-12-03 |
-| `ironic-standalone-operator` | metal3-io/ironic-standalone-operator | main | 795348510d | v0.12.0 | 5 | 2026-12-03 |
+| `ironic-standalone-operator` | metal3-io/ironic-standalone-operator | main | 5f69985fd1 | v0.12.0 | 5 | 2026-12-08 |
 | `kserve` | kserve/kserve | master | 011612a9f7 | v0.21.0 | 525 | 2026-12-08 |
 | `kserve-website` | kserve/website | main | 2fb016fc0f |  | 177 | 2026-12-08 |
 | `kubernetes` | kubernetes/website | release-1.35 | 8817d35886 |  | 1641 | 2026-10-02 |
 | `kubernetes-mcp-server` | containers/kubernetes-mcp-server | main | 3f974adaf4 | v0.1.3 | 27 | 2026-12-03 |
-| `kueue` | kubernetes-sigs/kueue | main | 05af04a9ea | v0.21.0 | 302 | 2026-12-08 |
+| `kueue` | kubernetes-sigs/kueue | main | ffd5f95022 | v0.21.0 | 302 | 2026-12-08 |
 | `linux-kernel-docs` | torvalds/linux | master | 007722b821 | v7.3 | 118 | 2026-12-04 |
 | `llm-d` | llm-d/llm-d | main | 8cc954ea68 | v1.1.0 | 197 | 2026-12-08 |
 | `lmcache` | LMCache/LMCache | dev | d1c2e698fe | v0.5.9 | 339 | 2026-12-08 |
@@ -38,7 +38,7 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `nccl` | NVIDIA/nccl | master | 351f33fd08 |  | 160 | 2026-11-24 |
 | `node-feature-discovery` | kubernetes-sigs/node-feature-discovery | master | 3acd70d1be | v0.20.1 | 40 | 2026-12-08 |
 | `nvidia-cloud-native-docs` | NVIDIA/cloud-native-docs | main | 523947fb71 |  | 87 | 2026-12-04 |
-| `nvidia-network-operator-docs` | Mellanox/network-operator-docs | main | 0b8ec96294 | v26.10.0 | 73 | 2026-12-08 |
+| `nvidia-network-operator-docs` | Mellanox/network-operator-docs | main | 9355748a9f | v26.10.0 | 73 | 2026-12-08 |
 | `okp-mcp` | rhel-lightspeed/okp-mcp | main | 29ec004b26 |  | 6 | 2026-12-03 |
 | `openshift-runbooks` | openshift/runbooks | master | 87ceebc852 |  | 312 | 2026-12-03 |
 | `ovn-kubernetes` | ovn-org/ovn-kubernetes | master | 4aab2d6eb5 | v1.4.0 | 140 | 2026-12-03 |
@@ -49,7 +49,7 @@ stable upstream tag at sync time, for comparison with the version installed on a
 | `rdma-core` | linux-rdma/rdma-core | master | 4b7b208c6b | v66.0 | 190 | 2026-11-23 |
 | `sglang` | sgl-project/sglang | main | 0bb3a9f423 | v1.0.0 | 423 | 2026-12-08 |
 | `sriov-network-operator` | k8snetworkplumbingwg/sriov-network-operator | master | 9efd0134b2 | v1.7.0 | 31 | 2026-11-27 |
-| `tensorrt-llm` | NVIDIA/TensorRT-LLM | main | 6e305103b2 | v1.3.0 | 191 | 2026-12-08 |
+| `tensorrt-llm` | NVIDIA/TensorRT-LLM | main | 367f591e73 | v1.3.0 | 191 | 2026-12-08 |
 | `tuned` | redhat-performance/tuned | master | 278644ed96 | v2.28.0 | 31 | 2026-10-03 |
 | `ucx` | openucx/ucx | master | 3609e0f027 | v1.23.2 | 15 | 2026-11-26 |
 | `vllm` | vllm-project/vllm | main | 5bb1622d61 | v0.35.0 | 279 | 2026-12-08 |
