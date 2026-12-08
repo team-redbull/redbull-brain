@@ -119,7 +119,7 @@ hub cluster ── Cluster Navigator · Temporal server · Argo CD (+ a second "
 
 - **day1** (`platform-config`) provisions clusters and is the *only* place an OCP version is written (`mastertag`).
 - **day2** decides what runs where: *a folder is the registration* (`sites/<site>/<env>/mces/<mce>/<cluster>/…`).
-- Naming: `ocp4-<env>-<name>-<site>`, env ∈ `prod|prep|test`; folder basename == Argo cluster name.
+- Naming: `ocp4-<env>-<name>-<site>`, env ∈ `prod|prep|test|dev`; folder basename == Argo cluster name.
 
 Start with `knowledge/openshift/fleet-topology-hub-mce-hosted.md`, then the two GitOps pages in
 `knowledge/gitops/`.

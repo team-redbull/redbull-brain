@@ -68,7 +68,7 @@ only a validate *warning*; when you add one, update `AREAS` in `scripts/brain.py
   **UPI clusters** are standalone and deployed to by a second Argo on the hub.
 - GitOps: **day1** repo = cluster provisioning values and the only place an OCP version (`mastertag`) is
   written; **day2** repo = what runs where (a *folder is the registration*).
-- Names: `ocp4-<env>-<name>-<site>`, env ∈ `prod|prep|test`; folder basename == Argo cluster name.
+- Names: `ocp4-<env>-<name>-<site>`, env ∈ `prod|prep|test|dev`; folder basename == Argo cluster name.
 - Full picture and pitfalls: `knowledge/openshift/fleet-topology-hub-mce-hosted.md`,
   `knowledge/gitops/day2-sites-tree-discovery-and-version-layers.md`, `knowledge/gitops/day1-platform-config-values.md`.
 

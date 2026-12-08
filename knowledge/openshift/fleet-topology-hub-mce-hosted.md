@@ -51,7 +51,7 @@ names are classified and are **never written in this repo** — pages use `<regi
 
 ## Naming (the join key for everything)
 
-- Hosted cluster: `ocp4-<env>-<name>-<site>`; MCE: `ocp4-<env>-mce-<site>-<letter>`; `<env>` ∈ `prod|prep|test`.
+- Hosted cluster: `ocp4-<env>-<name>-<site>`; MCE: `ocp4-<env>-mce-<site>-<letter>`; `<env>` ∈ `prod|prep|test|dev`.
 - **Folder basename == Argo cluster name** (day2). A hosted cluster's day1 file is `<cluster>.yaml`.
 - UPI cluster names are exempt but must never reuse an MCE or hosted-cluster name.
 - `in-cluster` means "the cluster this Argo runs on" — a different cluster per Argo.

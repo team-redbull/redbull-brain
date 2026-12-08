@@ -20,7 +20,7 @@ when `gitops-day2-prod` is enabled in `mcp/sources.json`). Topology: `knowledge/
 > **Folders say WHERE things run. The day1 repo says WHICH VERSION runs there.**
 
 - Team repo `sigs/<team>/sites/<site>/<env>/mces/<mce>/<cluster>/<chart>/{<chart>.yaml,values.yaml}`.
-  `<env>` is `prod|prep|test`. Standalone clusters: `sites/<site>/<env>/upi/<cluster>/`.
+  `<env>` is `prod|prep|test|dev`. Standalone clusters: `sites/<site>/<env>/upi/<cluster>/`.
 - **A directory existing = registration.** No marker file. Discovery is `directories:` generators only
   (`*` never crosses `/`, so depth is enforced by the engine). Never use a `files:` generator for
   discovery: its glob is a git pathspec and `*` crosses `/` (caused a production incident).

@@ -35,7 +35,7 @@ HOST_ALLOW = {"gitlab.internal", "rhokp.internal", "registry.internal", "docs-mi
               "mgmt.internal", "apps.mgmt.internal"}
 RFC1918 = re.compile(r"\b(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})\b")
 INTERNAL_HOST = re.compile(r"\b[a-z0-9][a-z0-9.-]*\.internal\b")
-REAL_CLUSTER = re.compile(r"\bocp4-(?:prod|prep|test)-(?!<)[a-z0-9][a-z0-9-]*")
+REAL_CLUSTER = re.compile(r"\bocp4-(?:prod|prep|test|dev)-(?!<)[a-z0-9][a-z0-9-]*")
 APPLIES_OK = re.compile(r"^(?:ocp-4\.\d+|k8s-1\.\d+|mce-2\.\d+|acm-2\.\d+|vsphere-\d+|sno|hosted-cp|upi|standalone|[a-z][a-z0-9.-]*)$")
 ALLOW_LEAK = "ci:allow-leak"
 
