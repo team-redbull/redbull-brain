@@ -1,7 +1,7 @@
 repo: containers/kubernetes-mcp-server
 ref: main
-commit: b47d152c40cc3ec41d140ce35f23c2c8dc998be9
+commit: 6152b6990ed0cf164a1a871dc6753c357f76edb9
 latest_tag: v0.2.0
 paths: README.md, docs
 files: 27
-synced: 2026-12-10T18:02:31Z
+synced: 2026-12-11T19:26:24Z
